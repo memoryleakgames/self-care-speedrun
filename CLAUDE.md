@@ -1,8 +1,9 @@
 # Self-Care Speedrun
 
 Studio-wide rules (stack, look, palette, tone, git) are in `../CLAUDE.md`. This file adds game-specific detail.
-Planned repo `memoryleakgames/self-care-speedrun`, to be served by GitHub Pages from `main` at
-https://memoryleakgames.com/self-care-speedrun/ (not created yet: ask before creating it or pushing).
+Repo `memoryleakgames/self-care-speedrun` (public, created 5 Dec 2026), served by GitHub Pages from `main` at
+https://memoryleakgames.com/self-care-speedrun/, so pushing to `main` publishes: ask first. The home page card
+uses `images/home-card.png` (copy it to the site again after re-rendering).
 `DESIGN.md` summarises the design the owner approved on 5 Dec 2026
 (full doc: https://claude.ai/artifact/Dg9aPZogDwxEExrD5VkBdu); change it when the rules change.
 Writing review doc (all player-facing copy, from writing.js, 5 Dec 2026): https://claude.ai/artifact/JyKKsp38Bg4stnJYwJSCt5
