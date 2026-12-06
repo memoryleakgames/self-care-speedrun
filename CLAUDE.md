@@ -5,6 +5,7 @@ Planned repo `memoryleakgames/self-care-speedrun`, to be served by GitHub Pages 
 https://memoryleakgames.com/self-care-speedrun/ (not created yet: ask before creating it or pushing).
 `DESIGN.md` summarises the design the owner approved on 5 Dec 2026
 (full doc: https://claude.ai/artifact/Dg9aPZogDwxEExrD5VkBdu); change it when the rules change.
+Writing review doc (all player-facing copy, from writing.js, 5 Dec 2026): https://claude.ai/artifact/JyKKsp38Bg4stnJYwJSCt5
 
 ## What it is
 Five-second self-care microgames inside **Unwindr**, a pushy pastel wellness app with a blob coach, **Bloop**. Endless
