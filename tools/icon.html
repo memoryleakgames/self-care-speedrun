@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!-- Self-Care Speedrun home-screen icons: Bloop, the Unwindr coach, on lavender with speed lines.
+     ?s=size, &bg=0 for transparent. Rendered by tools/make_images.py. -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>window.SCS = { silent: true };</script>
+<script src="../js/draw.js"></script>
+<script>
+  const q = new URLSearchParams(location.search), s = +(q.get("s") || 512), bg = q.get("bg") !== "0";
+  const cv = document.getElementById("c"); cv.width = cv.height = s;
+  const ctx = cv.getContext("2d"), D = SCS.D, u = s / 100;
+  ctx.scale(u, u);
+  if (bg) {
+    ctx.fillStyle = D.col("cream"); ctx.fillRect(0, 0, 100, 100);
+    D.blob(ctx, 14, 18, 26, D.col("mint", 0.8), 1, 0, 0.08);
+    D.blob(ctx, 90, 88, 30, D.col("peach", 0.8), 3, 0, 0.08);
+    [[12, 50, 26], [8, 62, 20], [14, 74, 24]].forEach(function (l) { D.line(ctx, [l[0], l[1], l[0] + l[2], l[1]], 4, D.col("lavD")); });
+    D.bloop(ctx, 58, 54, 32, 0, "happy");
+  } else {
+    D.bloop(ctx, 50, 50, 44, 0, "happy");
+  }
+</script></body></html>

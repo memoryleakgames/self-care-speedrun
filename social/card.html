@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- Self-Care Speedrun link preview (1200x630) and home page card (?shot, 1200x675): three real scenes from the game,
+     calm to panic, drawn by js/card.js. Re-render both with: python tools/make_images.py (headless Edge, Windows). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>html, body { margin: 0; background: #FFFAF2; } canvas { display: block; }</style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script>window.SCS = { silent: true };</script>
+  <script src="../js/writing.js"></script>
+  <script src="../js/draw.js"></script>
+  <script src="../js/games.js"></script>
+  <script src="../js/game.js"></script>
+  <script src="../js/card.js"></script>
+  <script>
+    const home = location.search.indexOf("shot") >= 0;
+    SCS.fontsReady().then(function () { SCS.drawPreview(document.getElementById("c"), 1200, home ? 675 : 630, home); });
+  </script>
+</body>
+</html>
