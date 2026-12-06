@@ -1,3 +1,12 @@
+# Self-Care Speedrun (retired 6 Dec 2026)
+
+Replaced by Some Me-Time (`../some-me-time/`, https://memoryleakgames.com/some-me-time/) after the owner's playtest:
+the 5-second timer made it unreadable. `index.html` is now only a redirect to the new game; the old game's files are
+still here but no longer served from the page. The unpushed "Chill pace" attempt is kept on the local branch
+`chill-pace`. Bloop, the palette and the drawing and audio code moved to Some Me-Time.
+
+---
+
 # Self-Care Speedrun
 
 Studio-wide rules (stack, look, palette, tone, git) are in `../CLAUDE.md`. This file adds game-specific detail.

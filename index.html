@@ -2,130 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <title>Self-Care Speedrun · MemoryLeak Games</title>
-  <meta name="description" content="Five-second self-care microgames that keep getting faster, until relaxing is the most stressful thing you do.">
-  <meta name="theme-color" content="#FFFAF2">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
-
-  <link rel="canonical" href="https://memoryleakgames.com/self-care-speedrun/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://memoryleakgames.com/self-care-speedrun/">
-  <meta property="og:title" content="Self-Care Speedrun">
-  <meta property="og:description" content="Five-second self-care. It keeps getting faster.">
-  <meta property="og:image" content="https://memoryleakgames.com/self-care-speedrun/images/social-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Self-Care Speedrun: three pastel self-care scenes (water the plant, put the phone down, count sheep) with big instruction words.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Self-Care Speedrun">
-  <meta name="twitter:description" content="Five-second self-care. It keeps getting faster.">
-  <meta name="twitter:image" content="https://memoryleakgames.com/self-care-speedrun/images/social-card.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-Care Speedrun is now Some Me-Time · MemoryLeak Games</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://memoryleakgames.com/some-me-time/">
+  <meta http-equiv="refresh" content="0; url=https://memoryleakgames.com/some-me-time/">
+  <script>location.replace("https://memoryleakgames.com/some-me-time/" + location.hash);</script>
+  <style>body { font: 16px/1.4 system-ui, sans-serif; background: #FAF7F0; color: #1E2328; padding: 40px 20px; text-align: center; }</style>
 </head>
-<body class="st-title">
-  <canvas id="game" aria-label="Self-Care Speedrun play area"></canvas>
-
-  <div class="corner-btns">
-    <button type="button" class="sq-btn" id="pause-btn" aria-label="Pause" hidden>II</button>
-    <button type="button" class="sq-btn" id="mute-btn" aria-pressed="false" aria-label="Sound on">♪</button>
-  </div>
-  <p class="sr-only" id="live" aria-live="polite"></p>
-
-  <!-- Title -->
-  <section class="screen" id="s-title">
-    <div class="card title-card">
-      <div class="tc-text">
-        <p class="kicker">MemoryLeak Games presents</p>
-        <h1 id="t-title"></h1>
-        <p class="dek" id="t-dek"></p>
-        <p class="how" id="t-how"></p>
-        <p class="keys" id="t-keys"></p>
-      </div>
-      <div class="tc-btns">
-        <button type="button" class="btn primary" id="start-btn">Start ▶</button>
-        <button type="button" class="btn" id="journey-btn"></button>
-        <button type="button" class="btn small" id="fs-btn" hidden>Full screen</button>
-        <p class="fine" id="best-line"></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pause -->
-  <section class="screen" id="s-pause" hidden>
-    <div class="card small-card">
-      <div class="tc-text">
-        <h2 id="p-title"></h2>
-        <p class="how" id="p-line"></p>
-      </div>
-      <div class="tc-btns">
-        <button type="button" class="btn primary" id="resume-btn">Resume ▶</button>
-        <button type="button" class="btn" id="quit-btn">Quit to title</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Results -->
-  <section class="screen" id="s-results" hidden>
-    <div class="card results-card">
-      <div class="tc-text">
-        <p class="kicker" id="r-kicker"></p>
-        <h2 id="r-rank"></h2>
-        <p class="big-score"><span id="r-score">0</span> <small id="r-unit"></small></p>
-        <p class="r-stats" id="r-stats"></p>
-        <p class="r-emoji" id="r-emoji"></p>
-        <p class="fine" id="r-fine"></p>
-      </div>
-      <div class="tc-btns">
-        <button type="button" class="btn primary" id="share-btn">Share ▶</button>
-        <button type="button" class="btn" id="save-btn">Save image</button>
-        <button type="button" class="btn" id="again-btn">Play again</button>
-        <button type="button" class="btn small" id="r-journey-btn"></button>
-        <p class="status" id="r-status" role="status"></p>
-      </div>
-    </div>
-    <canvas id="share-card" width="1080" height="1080" hidden></canvas>
-  </section>
-
-  <!-- Wellness Journey: every microgame met, and practice -->
-  <section class="screen" id="s-journey" hidden>
-    <div class="card list-card">
-      <div class="c-head">
-        <h2><span id="j-title"></span> <span class="count" id="j-count"></span></h2>
-        <p class="dek" id="j-dek"></p>
-      </div>
-      <ul class="j-grid" id="j-grid"></ul>
-      <div class="c-foot">
-        <div class="j-pick" id="j-pick">
-          <span class="j-sel" id="j-sel"></span>
-          <span class="j-speeds" id="j-speeds" role="radiogroup"></span>
-        </div>
-        <div class="j-btns">
-          <button type="button" class="btn primary" id="j-play" disabled></button>
-          <button type="button" class="btn" id="j-back">Back</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <script src="js/writing.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/draw.js"></script>
-  <script src="js/games.js"></script>
-  <script src="js/game.js"></script>
-  <script src="js/card.js"></script>
-  <script src="js/main.js"></script>
-  <script src="https://memoryleakgames.com/brand/arcade-bar.js" data-mode="corner" data-corner="top-left" defer></script>
-  <script src="https://memoryleakgames.com/brand/home-screen-tip.js" defer></script>
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4a791e67596e4e0abd8a92e2fd5c1e85"}'></script>
+<body>
+  <p>Self-Care Speedrun is now <a href="https://memoryleakgames.com/some-me-time/">Some Me-Time</a>, a calmer game with no timers.</p>
 </body>
 </html>
